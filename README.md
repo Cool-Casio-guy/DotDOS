@@ -33,7 +33,7 @@ The project started as a spontaneous experiment during exam week on December 9, 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/DotDOS.git
+git clone https://github.com/Cool-Casio-guy/DotDOS.git
 cd DotDOS
 ```
 
