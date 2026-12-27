@@ -2,6 +2,7 @@
 
 import time
 import random
+import shlex
 import DotFS.fs as fs
 
 current_disk = fs.Disk("Main Disk", "A")
@@ -30,7 +31,7 @@ while True:
     if not cmd_input.strip():
         continue
     else:
-        parts = cmd_input.split()
+        parts = shlex.split(cmd_input)
         cmd = parts[0].lower()
         args = parts[1:]
         if cmd == "help":
@@ -51,8 +52,10 @@ DSKINFO [-d]: show the current disk's info""")
                 print(current_disk.list_dir())
             elif '-f' in args:
                 print(current_disk.list_files())
-            else:
+            elif not args:
                 print(current_disk.list_all())
+            else:
+                print("Usage: LIST [-d|-f]")
         elif cmd == "ver":
             if '-l' in args:
                 with open("LICENSE", "r") as l:
@@ -66,7 +69,9 @@ DSKINFO [-d]: show the current disk's info""")
                 print(current_disk.create_dir(args[0]))
         elif cmd == "create":
             if not args or len(args) > 2:
-                print("Usage: CREATE <name> or CREATE <name> <content>")
+                print('''Usage: CREATE <name> or CREATE <name> <content>
+                If you want to put spaces in, please put it in double quotation marks ("").
+                In the enter content mode, you don't have to do it.''')
             elif len(args) == 1:
                 con = input("Enter content: ")
                 print(current_disk.create_file(args[0], con))
@@ -87,5 +92,17 @@ DSKINFO [-d]: show the current disk's info""")
                 print(current_disk.delete(args[0], True))
             else:
                 print(f'No flag named "{args[1]}"')
+        elif cmd == "dskinfo":
+            if not args:
+                print(current_disk)
+            elif args[0] == "-d":
+                print(current_disk.debug_info())
+            else:
+                print("Usage: DSKINFO [-d]")
+        elif cmd == "ren":
+            if not args or len(args) > 2 or len(args) < 2:
+                print("Usage: REN <name> <new name>")
+            else:
+                print(current_disk.rename(args[0], args[1]))
         else:
             print(f'No command or file named "{cmd}" or/and not implemented yet')

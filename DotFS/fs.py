@@ -10,11 +10,13 @@ class Disk:
         with open(f"disks/{self.disk_symbol}.json", "r") as d:
             self.disk_content = json.load(d).get("disk_content", {}) #Nó sẽ là chính nó khi có dữ liệu, còn không thì sẽ là {}
 
+    #Info đĩa
     def __str__(self):
-        return f"Disk name: {self.disk_name}\nDisk symbol: {self.disk_content}"
+        return f"Disk name: {self.disk_name}\nDisk symbol: {self.disk_symbol}"
 
+    #Debug info đĩa
     def debug_info(self):
-        return f"Disk name: {self.disk_name}\nDisk symbol: {self.disk_content}\nDisk RAM location: {hex(id(self))}"
+        return f"Disk name: {self.disk_name}\nDisk symbol: {self.disk_symbol}\nDisk RAM location: {hex(id(self))}"
 
     #Đọc đĩa
     def read_disk(self):
